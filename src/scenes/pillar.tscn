@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://y426qtwfkh2q"]
+
+[ext_resource type="Script" uid="uid://pj476jcw1qqb" path="res://src/scripts/pillars.gd" id="1_025v2"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_025v2"]
+frequency = 0.05
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_v0e5n"]
+noise = SubResource("FastNoiseLite_025v2")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_v0e5n"]
+noise_type = 2
+seed = 3
+frequency = 0.0042
+cellular_return_type = 6
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_025v2"]
+width = 5120
+height = 5120
+noise = SubResource("FastNoiseLite_v0e5n")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4lyi"]
+albedo_color = Color(0, 0.09019608, 0.007843138, 1)
+albedo_texture = SubResource("NoiseTexture2D_v0e5n")
+emission_enabled = true
+emission = Color(0.48376817, 0.0030724746, 0.90449494, 1)
+emission_energy_multiplier = 0.22
+emission_texture = SubResource("NoiseTexture2D_025v2")
+uv1_scale = Vector3(0.1, 0.1, 0.1)
+uv1_triplanar = true
+
+[node name="Node3D" type="Node3D" unique_id=691357701]
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="." unique_id=1985405409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19953775, 0, 0)
+polygon = PackedVector2Array(20, 20000, 51.7417, 19600, 74.31965, 19200, 92.462364, 18800, 108.47203, 18400, 123.23208, 18000, 137.1933, 17600, 150.6233, 17200, 163.69717, 16800, 176.5377, 16400, 189.2357, 16000, 201.86118, 15600, 214.4701, 15200, 227.10857, 14800, 239.8155, 14400, 252.62462, 14000, 265.5656, 13600, 278.66525, 13200, 291.94794, 12800, 305.4363, 12400, 319.15158, 12000, 333.11392, 11600, 347.34268, 11200, 361.8566, 10800, 376.67392, 10400, 391.81256, 10000, 407.29025, 9600, 423.1245, 9200, 439.33295, 8800, 455.93307, 8400, 472.94254, 8000, 490.37915, 7600, 508.2609, 7200, 526.60596, 6800, 545.43286, 6400, 564.7603, 6000, 584.60754, 5600, 604.9941, 5200, 625.93976, 4800, 647.46497, 4400, 669.5906, 4000, 692.3379, 3600, 715.72876, 3200, 739.7856, 2800, 764.5313, 2400, 789.9895, 2000, 816.18445, 1600, 843.1409, 1200, 870.8845, 800, 899.44147, 400, 928.83875, 0, 0, 0, 0, 20000)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 64
+smooth_faces = true
+material = SubResource("StandardMaterial3D_h4lyi")
+script = ExtResource("1_025v2")

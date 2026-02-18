@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dx55d5pn1reo4"]
+
+[ext_resource type="Script" uid="uid://8iwap71he2u7" path="res://src/scripts/world.gd" id="1_fnly4"]
+[ext_resource type="PackedScene" uid="uid://y426qtwfkh2q" path="res://src/scenes/pillar.tscn" id="2_fc5ba"]
+[ext_resource type="PackedScene" uid="uid://58d1wes6hxml" path="res://src/scenes/player.tscn" id="3_fc5ba"]
+
+[sub_resource type="Environment" id="Environment_8qowk"]
+background_mode = 1
+ambient_light_color = Color(0.0882299, 0.017608093, 0.18990451, 1)
+ambient_light_energy = 0.1
+volumetric_fog_length = 300.0
+
+[node name="Node3D" type="Node3D" unique_id=1532908104]
+script = ExtResource("1_fnly4")
+pillar_scene = ExtResource("2_fc5ba")
+grid_radius = 1
+hex_distance = 2000.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1424203528]
+environment = SubResource("Environment_8qowk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=70488756]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
+light_energy = 0.2
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=422489007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+use_collision = true
+size = Vector3(100000, 1, 100000)
+
+[node name="CharacterBody3D" parent="." unique_id=739052340 instance=ExtResource("3_fc5ba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
